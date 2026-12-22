@@ -39,6 +39,7 @@ public class SettingsPanelRenderTest
         @Override public void setDebugCoordinates(boolean value) {}
         @Override public void setRemindSlayerCape(boolean value) {}
         @Override public void setShowReminderOverlay(boolean value) {}
+        @Override public void setShowStreakCounter(boolean value) {}
         @Override public void setStreakOptimizerEnabled(boolean value) {}
         @Override public void setStreakFillerMaster(StreakFillerMaster value) {}
         @Override public void setShowNonSlayerEnemies(boolean value) {}

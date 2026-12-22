@@ -37,6 +37,7 @@ public class SettingsPanel extends JPanel
     private JCheckBox debugCheck;
     private JCheckBox remindCapeCheck;
     private JCheckBox showReminderOverlayCheck;
+    private JCheckBox showStreakCounterCheck;
     private JCheckBox streakOptimizerCheck;
     private JComboBox<StreakFillerMaster> fillerMasterCombo;
     private JCheckBox showNonSlayerCheck;
@@ -72,6 +73,7 @@ public class SettingsPanel extends JPanel
         debugCheck.setSelected(config.debugCoordinates());
         remindCapeCheck.setSelected(config.remindSlayerCape());
         showReminderOverlayCheck.setSelected(config.showReminderOverlay());
+        showStreakCounterCheck.setSelected(config.showStreakCounter());
     }
 
     private void buildUI()
@@ -198,6 +200,13 @@ public class SettingsPanel extends JPanel
         showReminderOverlayCheck.addActionListener(e -> config.setShowReminderOverlay(showReminderOverlayCheck.isSelected()));
         add(makeRow("Task Reminder Overlay", showReminderOverlayCheck,
                 "Show the on-screen overlay with required items, suggested items, and your notes while on a slayer task"));
+        add(Box.createVerticalStrut(6));
+
+        // --- Show Streak Counter ---
+        showStreakCounterCheck = makeCheckBox(config.showStreakCounter());
+        showStreakCounterCheck.addActionListener(e -> config.setShowStreakCounter(showStreakCounterCheck.isSelected()));
+        add(makeRow("Streak Counter", showStreakCounterCheck,
+                "Show the current task streak number (\"Streak #N\") at the top of the Task Reminder Overlay"));
         add(Box.createVerticalStrut(6));
 
         // --- Tile Notes ---

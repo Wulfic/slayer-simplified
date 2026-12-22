@@ -133,6 +133,21 @@ public interface SlayerSimplifiedConfig extends Config
     void setShowReminderOverlay(boolean value);
 
     @ConfigItem(
+            keyName = "showStreakCounter",
+            name = "Show Streak Counter",
+            description = "Show the current task streak number at the top of the Task Reminder Overlay",
+            position = 7,
+            hidden = true
+    )
+    default boolean showStreakCounter()
+    {
+        return true;
+    }
+
+    @ConfigItem(keyName = "showStreakCounter", name = "", description = "")
+    void setShowStreakCounter(boolean value);
+
+    @ConfigItem(
             keyName = "streakOptimizerEnabled",
             name = "Streak Point Optimizer",
             description = "Recommend the optimal Slayer master each task to maximise reward points (Turael boosting). "

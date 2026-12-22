@@ -111,7 +111,7 @@ public class TaskReminderOverlay extends Overlay
         }
 
         String notes = notesService.getNotes(task.name);
-        int streak = taskTracker.getCurrentAssignmentNumber();
+        int streak = config.showStreakCounter() ? taskTracker.getCurrentAssignmentNumber() : 0;
 
         // Rebuild the PanelComponent only when one of the inputs changes.
         if (!task.name.equals(cachedTaskName) || !notes.equals(cachedNotes)
